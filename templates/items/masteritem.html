@@ -1,0 +1,43 @@
+{%extends 'base.html'%}
+{%block main%}
+
+{% load crispy_forms_tags %}
+{% load humanize %}
+<!-- {% load static %} -->
+<script src="{% static 'js/jquery.js' %}"></script>
+<div class="table-responsive p-3">
+    <form class="input-group mb-3" style="max-width: 30%;" method="post">
+         {% csrf_token %}
+        <input class="form-control" placeholder="Search items..." aria-label="Search" name="txtsearch">
+        <button class="btn btn-primary" type="submit" id="button-search">
+            Search
+        </button>
+    </form>
+<table class="table table-bordered table-hover" id="tblmasteritem">
+    <thead class="text-center" style="font-size: small;">
+        <tr>
+            <th>ITEM #</th>
+            <th>NAME</th>
+            <th>CATEGORY</th>
+            <th>UNIT</th>
+            <th>ESTIMATED PRICE</th>
+            <th>ACTION</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for i in items%}
+        <tr>
+            <td class="text-center">{{i.id}}</td>
+            <td>{{i.name}}</td>
+            <td>{{i.category}}</td>
+            <td class="text-center">{{i.unit}}</td>
+            <td class="text-center">{{i.estimated_price|floatformat:2|intcomma}}</td>
+            <td class="text-center"> <button class="btn btn-sm btn-outline-success" id="a"><i class="fas fa-plus"></i></button></td>
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>
+</div>
+
+<script src="{% static 'js/masteritem.js' %}"></script>
+{%endblock%}

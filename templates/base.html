@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGU BAGUMBAYAN - PPMP</title>
+    {% load static %}
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link rel="ico" href="{% static 'img/LOGO.png' %}">
+</head>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: teal;">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="#" style="font-family: 'Arial';font-size:xx-large;">
+                <img src="{% static 'img/LOGO.png' %}"  style="width:45px;" class="rounded-pill"> 
+                <b>PROJECT PROCUREMENT MANAGEMENT PLAN</b>
+                 <!-- <b>INVENTORY MANAGEMENT SYSTEM</b> -->
+            </a>
+            {%if user.is_authenticated %}
+            <a class="nav-link" href="{%url 'logout' %}" style="color: white;border-radius: 20px;"> <i class="fas fa-user fa-lg"> </i> Welcome {{user}}   <i class="fas fa-sign-out fa-lg" style="margin-left: 5px;"> </i> Logout</a>
+            {%else%}
+            <a class="nav-link" href="/" style="color: aliceblue;"><i class="fas fa-user"></i> Login</a>
+            {%endif%}
+        </div>
+      </nav>
+  
+    <ul class="nav nav-tabs">
+<!-- HOUSEHOLD -->
+      <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+               <i class="fas fa-cart-plus "></i>  ITEMS
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="min-width: 300px;">
+                <li class="nav-item"><a href="{%url 'itemsmasterlist'%}"  class="nav-link">Items Masterlist</a></li>
+                <li class="nav-item"><a href="{%url 'ppmpitem'%}"  class="nav-link">Items Procure</a></li>
+                <li class="nav-item"><a href=""  class="nav-link"> Items Request</a></li>
+            </ul>
+
+
+            
+        </li> 
+
+
+            <!-- <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+             <i class="fas fa-hand "></i> REQUESTS
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="min-width: 300px;">
+                <li class="nav-item"><a href=""  class="nav-link"> Request Items</a></li>
+              
+            </ul>
+        </li>  -->
+
+
+              <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+               <i class="fas fa-file"></i> REPORTS
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="min-width: 300px;">
+                 <li class="nav-item"><a href=""  class="nav-link">Yearly</a></li>
+                  <li class="nav-item"><a href=""  class="nav-link"> Supplemental</a></li>
+            </ul>
+        </li> 
+      </ul>
+{%if title%}
+    <nav class="navbar navbar-expand-sm navbar-dark" style="background-color:lightgoldenrodyellow;">
+        <div class="container-fluid">
+            <h3>{{title}}</h3>
+        </div>
+    </nav>
+
+{%else%}
+{%endif%}
+{%block main%}
+
+{%endblock%}
+</div>
+    
+</body>
+<style>
+  .header{padding: 5px;background-color: antiquewhite;}
+</style>
+</html>
