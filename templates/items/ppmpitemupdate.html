@@ -1,0 +1,78 @@
+{%extends 'base.html'%}
+{%block main%}
+{% load crispy_forms_tags %}
+{% load humanize %}
+{% load static %}
+
+
+<div class="table-responsive p-5">
+  <div class="modal-header">
+        <h5 class="modal-title" id="addItemModalLabel">UPDATE PPMP ITEMS <i  class='fas fa-circle-arrow-right'></i> {{request.user.office}}</h5>
+        <a  class="btn-close" aria-label="Close" href="{%url 'myppmp'%}"></a>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+        <div class="row">
+          <div class="col">{{form.ppmpyear|as_crispy_field}}</div>
+          <div class="col">{{form.item_general_description|as_crispy_field}}</div>
+          <div class="col">{{form.item_type|as_crispy_field}}</div>
+          <div class="col">{{form.item_mode|as_crispy_field}}</div>
+          <div class="col">{{form.preprocure|as_crispy_field}}</div>
+        </div>
+        <div class="row">
+          <div class="col">{{form.masteritem|as_crispy_field}}</div>
+        </div>
+        <div class="row p-3">
+          <table>
+            <tr class="text-center">
+              <th>JAN</th>
+              <th>FEB</th>
+              <th>MAR</th>
+              <th>APR</th>
+              <th>MAY</th>
+              <th>JUN</th>
+              <th>JUL</th>
+              <th>AUG</th>
+              <th>SEP</th>
+              <th>OCT</th>
+              <th>NOV</th>
+              <th>DEC</th>
+            </tr>
+            <tr>
+                <td>{{form.jan|as_crispy_field}}</td>
+                <td>{{form.feb|as_crispy_field}}</td>
+                <td>{{form.mar|as_crispy_field}}</td>
+                <td>{{form.apr|as_crispy_field}}</td>
+                <td>{{form.may|as_crispy_field}}</td>
+                <td>{{form.jun|as_crispy_field}}</td>
+                <td>{{form.jul|as_crispy_field}}</td>
+                <td>{{form.aug|as_crispy_field}}</td>
+                <td>{{form.sep|as_crispy_field}}</td>
+                <td>{{form.oct|as_crispy_field}}</td>
+                <td>{{form.nov|as_crispy_field}}</td>
+                <td>{{form.dec|as_crispy_field}}</td>
+            </tr>
+          </table>
+        </div>
+        <div class="row">
+          <div class="col">{{form.start_date|as_crispy_field}}</div>
+          <div class="col">{{form.end_date|as_crispy_field}}</div>
+          <div class="col">{{form.expected_delivery|as_crispy_field}}</div>
+        </div>
+        <div class="row">
+          <div class="col-2">
+            {{form.source_of_funds|as_crispy_field}}
+          </div>
+          <div class="col">
+             {{form.remarks|as_crispy_field}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="modal-footer px-0 pb-0 pt-4 mt-3 border-top">
+            <a href="{%url 'myppmp'%}" class="btn btn-secondary" >Cancel</a>
+            <button type="submit" class="btn btn-primary" name="btn_save">Save Item</button>
+          </div>
+        </div>
+  </form>
+</div>
+{%endblock%}

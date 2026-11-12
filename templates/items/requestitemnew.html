@@ -1,0 +1,50 @@
+
+{% load crispy_forms_tags %}
+{% load humanize %}
+{% load static %}
+<!-- Button to trigger the modal -->
+<button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addItemModal">
+  Add Request Item
+</button>
+
+<!-- Modal Structure -->
+<div class="modal fade" id="addItemModal" tabindex="-1" aria-labelledby="addItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content shadow">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="addItemModalLabel">ADD NEW REQUEST ITEMS</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.item_name|as_crispy_field }}
+            </div>
+            <div class="col-md-6">
+              {{ form.category|as_crispy_field }}
+            </div>
+            <div class="col-md-6">
+              {{ form.unit|as_crispy_field }}
+            </div>
+            <div class="col-md-6">
+              {{ form.estimated_price|as_crispy_field }}
+            </div>
+          </div>
+          
+          <!-- Modal Footer (Action Buttons) -->
+          <div class="modal-footer px-0 pb-0 pt-4 mt-3 border-top">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" name="btn_save_request">Save Item</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

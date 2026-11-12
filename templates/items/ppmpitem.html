@@ -1,59 +1,178 @@
-{%extends 'base.html'%}
-{%block main%}
-{% load crispy_forms_tags %}
 
-<form action=""  class="table-reponsive" style="overflow-y: scroll;">
-        {% csrf_token %}
-    <table class="table table-bordered table-hover">
-        <thead class="thead thead-sm text-center" style="font-size: small;">
-            <tr>
-                <th>PPMP</th>
-                <th>ITEM DESCRIPTION</th>
-                <th>PROJECT TYPE</th>
-                <th>QTY</th>
-                <th>RECOMENDED MODE</th>
-                <th>PRE PROC CONFERENCE</th>
-                <th>START DATE</th>
-                <th>END DATE</th>
-                <th>EXPECTED DELEVERY</th>
-                <th>SOURCE OF FUNDS</th>
-                <th>ESTIMATED BUDGET</th>
-                <th>REMARKS</th>
-                <th><i class="fas fa-trash"></i></th>
-            </tr>
-        </thead>
-            {%for form in formset.forms%}
-                    <tr>
-                        <td>
-                        {{form.id}}
-                        {%for h in form.hidden_fields%}
-                        {{h}}
-                        {%endfor%}
-                        {{form.ppmp|as_crispy_field}}
-                        {{form.ppmp.errors}}
-                        </td>
-                        <td>{{form.masteritem|as_crispy_field}}</td>
-                        <td>{{form.project_type|as_crispy_field}}{{form.project_type.errors}}</td>
-                        <td>{{form.quantity|as_crispy_field}}{{form.quantity.errors}}</td>
-                        <td>{{form.recomended_mode|as_crispy_field}}{{form.recomended_mode.errors}}</td>
-                        <td>{{form.pre_proc_conference|as_crispy_field}}{{form.pre_proc_conference.errors}}</td>
-                        <td>{{form.start_date|as_crispy_field}}{{form.start_date.errors}}</td>
-                        <td>{{form.end_date|as_crispy_field}}{{form.end_date.errors}}</td>
-                        <td>{{form.expected_delivery|as_crispy_field}}{{form.expected_delivery.errors}}</td>
-                        <td>{{form.source_of_funds|as_crispy_field}}{{form.source_of_funds.errors}}</td>
-                        <td>{{form.estimated_budget|as_crispy_field}}{{form.estimated_budget.errors}}</td>
-                        <td>{{form.remarks|as_crispy_field}}{{form.remarks.errors}}</td>
-                        <td>
-                        {% if formset.can_delete %}
-                            {{ form.DELETE }}
-                        {% endif %}
-                        </td>
-                    </tr>
-                    {%endfor%}
-            </tbody>
-        </table>
-     <div class="mt-3">
-      <button type="submit" class="btn btn-primary">Save Changes</button>
+{% load crispy_forms_tags %}
+{% load humanize %}
+{% load static %}
+<!-- Button to trigger the modal -->
+<!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItemModal">
+  Add New Item
+</button> -->
+
+<!-- Modal Structure -->
+<div class="modal fade" id="addItemModal" tabindex="-1" aria-labelledby="addItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content shadow">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="addItemModalLabel">ADD NEW PPMP ITEMS <i  class='fas fa-circle-arrow-right'></i> {{request.user.office}}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="" method="post">
+      <div class="modal-body p-3">
+          {% csrf_token %}
+          
+            <div class="row g-3">
+
+            <div class="col">
+              <label for="" class="label">PPMP</label>
+              <select class="form-select" name="year">
+                {%for i in report%}
+                <option value={{i.id}}>{{i.fiscal_year}} | {{i.report_type}} | {{i.ppmp_mode}}</option>
+                {%empty%}
+                <option>NOT AVAILABLE</option>
+                {%endfor%}
+              </select>
+            </div>
+              <div class="col">
+                <label for="" class="label">GENERAL DESCRIPTION</label>
+                <select  class="form-select" name="general_desc">
+                  <option value=""> - </option>
+                  {%for i in dropdown.general_description%}
+                  <option value="{{i.id}}">{{i.description}}</option>
+                  {%endfor%}
+                </select>
+              </div>
+
+              <div class="col">
+                <label for="" class="label">TYPE</label>
+                <select  class="form-select" name="itemtype">
+                  <option value="">-</option>
+                  {%for i in dropdown.type%}
+                  <option value="{{i.id}}">{{i.type_description}}</option>
+                  {%endfor%}
+                </select>
+              </div>
+
+              <div class="col">
+                <label for="" class="label">MODE</label>
+                <select  class="form-select" name="itemtype">
+                  <option value="">-</option>
+                  {%for i in dropdown.mode%}
+                  <option value="{{i.id}}">{{i.mode_description}}</option>
+                  {%endfor%}
+                </select>
+              </div>
+              <div class="col">
+                <label for="" class="label">PRE-PROCUREMENT</label>
+                <select  class="form-select" name="preprocurement">
+                  <option>NO</option>
+                  <option>YES</option>
+                </select>
+              </div>
+              <!-- <div class="col">
+              <label for="" class="label">PPMP Type</label>
+              <select id="" class="form-select" name="ppmptype">
+                <option>ANNUAL</option>
+                <option>SUPPLEMENTAL</option>
+              </select>
+            </div>
+              <div class="col">
+                <label for="" class="label">Project Type</label>
+                <select id="" class="form-select" name="projecttype">
+                    <option >INDICATIVE</option>
+                    <option >FINAL</option>
+              </select>
+            </div> -->
+          </div>
+
+          <div class="row g-3 pt-4">
+            <div class="col">
+              <label for="" class="label">ITEM NUMBER</label>
+              <input type="text" name="itemnumber" class="form-control" readonly>
+            </div>
+              <div class="col">
+                <label for="" class="label">ITEM DESCRIPTION</label>
+              <input type="text" name="itemdescription" class="form-control" readonly>
+            </div>
+          </div>
+          <div class="row pt-4">
+            <table class="table">
+              <thead class="text-center">
+                <th>JAN</th>
+                <th>FEB</th>
+                <th>MAR</th>
+                <th>APR</th>
+                <th>MAY</th>
+                <th>JUN</th>
+                <th>JUL</th>
+                <th>AUG</th>
+                <th>SEP</th>
+                <th>OCT</th>
+                <th>NOV</th>
+                <th>DEC</th>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="number" step=".01" class="form-control" name="jan" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="feb" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="mar" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="apr" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="may" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="jun" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="jul" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="aug" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="sep" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="oct" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="nov" value="0"></td>
+                  <td><input type="number" step=".01" class="form-control" name="dec" value="0"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row pt-4">
+              
+            <div class="col">
+              <label for="" class="Label">START OF PROCUREMENT ACTIVITY</label>
+              <input type="date" class="form-control" name="spa">
+            </div>
+            <div class="col">
+              <label for="" class="Label">END OF PROCUREMENT ACTIVITY</label>
+              <input type="date" class="form-control" name="epa">
+            </div>
+            <div class="col">
+              <label for="" class="Label">EXPECTED DELIVERY / IMPLEMENTATION PERIOD</label>
+              <input type="date" class="form-control" name="edip">
+            </div>
+          </div>
+
+          <div class="row pt-4">
+            <div class="col-4">
+              <label for="" class="Label">SOURCE OF FUND</label>
+              <select name="sof" class="form-select">
+                  <option value="">-</option>
+                  {%for i in dropdown.fund%}
+                  <option value="{{i.id}}">{{i.fund_description}}</option>
+                  {%endfor%}
+              </select>
+            </div>
+              <div class="col">
+              <label for="" class="Label">REMARKS</label>
+              <textarea name="remarks" id="" class="form-control"></textarea>
+            </div>
+
+          </div>
+          
+          
+          <!-- Modal Footer (Action Buttons) -->
+          <div class="modal-footer px-0 pb-0 pt-4 mt-3 border-top">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" name="btn_save">Save Item</button>
+          </div>
+        </form>
+      </div>
+
     </div>
-</form>
-{%endblock%}
+  </div>
+</div>
+<script src="{%static 'js/ppmpitem.js'%}">
+</script>

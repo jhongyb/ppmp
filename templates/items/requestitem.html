@@ -1,0 +1,50 @@
+{%extends 'base.html'%}
+{%block main%}
+{% load crispy_forms_tags %}
+{% load humanize %}
+{% load static %}
+<script src="{% static 'js/jquery.js' %}"></script>
+<div class="table-responsive p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Search Form -->
+    <form class="input-group mb-0" style="max-width: 30%;" method="post">
+        {% csrf_token %}
+        <input class="form-control" placeholder="Search Requested Items..." aria-label="Search" name="txtsearch">
+        <button class="btn btn-primary" type="submit" id="button-search" name="btn_search">
+            Search
+        </button>
+    </form>
+
+    <!-- Add New Button -->
+{%include 'items/requestitemnew.html'%}
+</div>
+
+<table class="table table-bordered table-hover" id="tblmasteritem">
+    <thead class="text-center" style="font-size: small;">
+        <tr>
+            <!-- <th>ITEM #</th> -->
+            <th>NAME</th>
+            <th>CATEGORY</th>
+            <th>UNIT</th>
+            <th>ESTIMATED PRICE</th>
+            <th>STATUS</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for i in items%}
+        <tr>
+            <!-- <td class="text-center">{{i.pk}}</td> -->
+            <td>{{i.item_name}}</td>
+            <td>{{i.category|upper}}</td>
+            <td class="text-center">{{i.unit}}</td>
+            <td class="text-center">{{i.estimated_price|floatformat:2|intcomma}}</td>
+            <td class="{% if i.status == 'PENDING' %}text-warning{% elif i.status == 'APPROVED' %}text-success{% else %}text-danger{% endif %} fw-bold">{{i.status}}</td>
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>
+</div>
+<script src="{% static 'js/masteritem.js' %}"></script>
+
+
+{%endblock%}

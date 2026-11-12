@@ -5,86 +5,163 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LGU BAGUMBAYAN - PPMP</title>
-    {% load static %}
-    {% load django_bootstrap5 %}
+    <title>ICT BAGUMBAYAN | YB IT SOLUTIONS</title>
+    {%load static%}
+    {%load bootstrap5%}
     {% bootstrap_css %}
     {% bootstrap_javascript %}
     <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
-    <link rel="ico" href="{% static 'img/LOGO.png' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="icon" href="{% static 'img/LOGO.png' %}">
 </head>
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: teal;">
-        <div class="container-fluid">
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block collapse p-3 sidebar ">
+                <div class="brand-title mb-4 text-center border-bottom pb-3">
+                    <img src="{% static 'img/logo.png'%}" alt="LGU SURALLAH" class="rounded-circle" width="100"><br>
+                    {%if request.user %}{{request.user.office}} {%else%}{%endif%}
+                </div>
+                <ul class="nav flex-column gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home">
+                            <i class="fas fa-solid fa-chart-line me-2"></i> Dashboard
+                        </a>
+                    </li>
 
-            <a class="navbar-brand" href="#" style="font-family: 'Arial';font-size:xx-large;">
-                <img src="{% static 'img/LOGO.png' %}"  style="width:45px;" class="rounded-pill"> 
-                <b>PROJECT PROCUREMENT MANAGEMENT PLAN</b>
-                 <!-- <b>INVENTORY MANAGEMENT SYSTEM</b> -->
-            </a>
-            {%if user.is_authenticated %}
-            <a class="nav-link" href="{%url 'logout' %}" style="color: white;border-radius: 20px;"> <i class="fas fa-user fa-lg"> </i> Welcome {{user}}   <i class="fas fa-sign-out fa-lg" style="margin-left: 5px;"> </i> Logout</a>
-            {%else%}
-            <a class="nav-link" href="/" style="color: aliceblue;"><i class="fas fa-user"></i> Login</a>
-            {%endif%}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'itemsmasterlist' %}">
+                            <i class="fas fa-solid fa-cart-shopping me-2"></i> Master Items
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{%url 'itemsrequest'%}">
+                            <i class="fas fa-solid fa-cart-shopping  me-2"></i> Request Items
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{%url 'reports'%}">
+                            <i class="fas fa-solid fa-file-invoice  me-3"></i> Reports
+                        </a>
+                    </li>
+                    {%if request.user.is_superuser %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">
+                            <i class="fas fa-solid fa-gear  me-3"></i> Admin Page
+                        </a>
+                    </li>
+                    {%else%}
+                    {%endif%}
+
+
+                </ul>
+            </nav>
+     
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="top-navbar d-flex justify-content-between align-items-center p-3 mb-4 rounded shadow-sm">
+                    <h5 class="mb-0 text-secondary">PROJECT PROCUREMENT MANAGEMENT PLAN {% block title%}{%if title%}> {{title|upper}} {%endif%} {%endblock%}</h5>
+                    <div class="user-profile d-flex align-items-center gap-1">
+                        <span class="badge bg-teal p-3">
+                            <i class="fas fa-solid fa-circle-user fa-xl text-white me-1"></i>
+                            {%if request.user%} {{request.user|upper}} {%else%} <a href="/">Login</a> {%endif%} |
+                            <a href="{%url 'logout' %}" class="text-white mw-3"></i>Logout </a>
+                        </span>
+                    </div>
+                </div>
+                {% if messages %}
+                        {% for message in messages %}
+                            <div class="card alert alert-warning p-2 shadow-sm
+                                {% if message.tags == 'info' %}text-blue-800 bg-blue-50{% endif %}
+                                {% if message.tags == 'success' %}text-green-800 bg-green-50{% endif %}
+                                {% if message.tags == 'warning' %}text-yellow-800 bg-yellow-50{% endif %}
+                                {% if message.tags == 'error' %}text-red-800 bg-red-50{% endif %}" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                {% endif %}
+            {%block main%}
+
+            <div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-4 border-secondary">
+                <div class="card-body">
+                    <div class="text-uppercase text-muted fw-bold small"> Master Items </div>
+                    <div class="h3 fw-bold my-1">{{total_items}}</div>
+                    <div class="text-success small"><i class="fas fa-solid fa-arrow-up me-1"></i></div>
+                </div>
         </div>
-      </nav>
-  
-    <ul class="nav nav-tabs">
-<!-- HOUSEHOLD -->
-      <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-               <i class="fas fa-cart-plus "></i>  ITEMS
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="min-width: 300px;">
-                <li class="nav-item"><a href="{%url 'itemsmasterlist'%}"  class="nav-link">Items Masterlist</a></li>
-                <li class="nav-item"><a href="{%url 'ppmpitem'%}"  class="nav-link">Items Procure</a></li>
-                <li class="nav-item"><a href=""  class="nav-link"> Items Request</a></li>
-            </ul>
-
-
-            
-        </li> 
-
-
-            <!-- <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-             <i class="fas fa-hand "></i> REQUESTS
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="min-width: 300px;">
-                <li class="nav-item"><a href=""  class="nav-link"> Request Items</a></li>
-              
-            </ul>
-        </li>  -->
-
-
-              <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-               <i class="fas fa-file"></i> REPORTS
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="min-width: 300px;">
-                 <li class="nav-item"><a href=""  class="nav-link">Yearly</a></li>
-                  <li class="nav-item"><a href=""  class="nav-link"> Supplemental</a></li>
-            </ul>
-        </li> 
-      </ul>
-{%if title%}
-    <nav class="navbar navbar-expand-sm navbar-dark" style="background-color:lightgoldenrodyellow;">
-        <div class="container-fluid">
-            <h3>{{title}}</h3>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-4 border-primary">
+                <div class="card-body">
+                    <div class="text-uppercase text-muted fw-bold small"> Figure PPMP Items</div>
+                    <div class="h3 fw-bold my-1">{{request_items}}</div>
+                    <div class="text-success small"><i class="fas fa-solid fa-arrow-up me-1"></i></div>
+                </div>
         </div>
-    </nav>
-
-{%else%}
-{%endif%}
-{%block main%}
-
-{%endblock%}
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-4 border-warning">
+                <div class="card-body">
+                    <div class="text-uppercase text-muted fw-bold small"> Item Request Pending</div>
+                    <div class="h3 fw-bold my-1">{{pending}}</div>
+                    <div class="text-success small"><i class="fas fa-solid fa-arrow-up me-1"></i>
+                
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-4 border-success">
+                <div class="card-body">
+                    <div class="text-uppercase text-muted fw-bold small"> Item REquest Approved</div>
+                    <div class="h3 fw-bold my-1">{{approved}}</div>
+                    <div class="text-success small"><i class="fas fa-solid fa-arrow-up me-1"></i></div>
+                </div>
+        </div>
+    </div>
 </div>
-    
+<!-- <div class="row g-3 m-1">
+    <div class="col-md-6 card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h6 class="mb-0 fw-bold"> BARANGAY POPULATION BREAKDOWN</h6>
+        </div>
+        <div class="card-body ">
+            <ul class="list-group list-group-flush">
+                {%for i in brgy%}
+                <li class="list-group-item d-flex justify-content-between align-items-center"> {{i.barangay_description}}
+                    <span class="badge bg-primary rounded-pill">{{i.figure_brgy}}</span>
+                </li>
+                {%endfor%}
+            
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h6 class="mb-0 fw-bold"> SECTORS FIGURE BREAKDOWN</h6>
+        </div>
+        <div class="card-body ">
+            <ul class="list-group list-group-flush">
+                {%for i in sector%}
+                <li class="list-group-item d-flex justify-content-between align-items-center"> {{i.sector_description}}
+                    <span class="badge bg-primary rounded-pill">{{i.figure_sector}}</span>
+                </li>
+                {%endfor%}
+            
+            </ul>
+        </div>
+    </div>
+</div>
+           -->
+            {%endblock%}
+
+            </main>
+        </div>
+    </div>
 </body>
-<style>
-  .header{padding: 5px;background-color: antiquewhite;}
-</style>
 </html>

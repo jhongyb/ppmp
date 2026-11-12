@@ -1,0 +1,83 @@
+{%extends 'items/masteritem.html'%}
+{%block main%}
+{% load crispy_forms_tags %}
+{% load humanize %}
+{% load static %}
+<div class="table-reponsive" style="overflow-x: scroll;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <form class="input-group mb-0" style="max-width: 30%;" method="post">
+        {% csrf_token %}
+        <input class="form-control" placeholder="Search items..." aria-label="Search" name="txtsearch">
+        <button class="btn btn-primary" type="submit" id="button-search" name="btn_search">
+            Search
+        </button>
+    </form>
+    <div class="d-flex justify-content-between align-items-end shadow-sm">
+          <a href="{%url 'myppmp_pdf' %}" class="btn btn-outline-secondary" target="_blank"><i class="fas fa-file-pdf text-danger"></i> PDF</a>
+          <a href="{%url 'export_ppmp_excel' %}" class="btn btn-outline-secondary"><i class="fas fa-file-excel text-success"></i> EXCEL</a>
+    </div>
+
+
+
+
+    </div>
+    <div class="overflow-x: auto; max-width: 100%; white-space: nowrap;" >
+    <table class="table table-bordered table-sm">
+        <thead class="text-center">
+          <tr>
+            <th colspan="5">PROCUREMENT PROJECT DETAILS</th>
+            <th colspan="3">PROJECTED TIMELINE (MM/YYYY)</th>
+            <th colspan="2">FUNDING DETAILS</th>
+            <th rowspan="2" style="min-width: 20%;">ACTIONS</th>
+          </tr>
+          <tr>
+          <th>General Description and Objective of the Project to be Procure</th>
+          <th>Type of the Project to be Procured (whether Goods, Infrastructure and Consulting Services)</th>
+          <th>Quantity and Size of the Project to be Procured </th>
+          <th>Recommended Mode of Procurement </th>
+          <th>Pre-Procurement Conference, if applicable (Yes/No)</th>
+          <th>Start of Procurement Activity</th>
+          <th>End of Procurement Activity </th>
+          <th>Expected Delivery/ Implementation Period</th>
+          <th>Source of Funds</th>
+          <th>Estimated Budget / Authorized Budgetary Allocation (PhP)</th>
+          </tr>
+          <tr>
+            <th>Column 1</th>
+            <th>Column 2</th>
+            <th>Column 3</th>
+            <th>Column 4</th>
+            <th>Column 5</th>
+            <th>Column 6</th>
+            <th>Column 7</th>
+            <th>Column 8</th>
+            <th>Column 9</th>
+            <th>Column 10</th>
+            <th><i class="fas fa-gear"></i></th>
+           
+          </tr>
+        </thead>
+        {%for i in data%}
+        <tr>
+          <td>{{i.item_general_description.description}}</td>
+          <td style="text-align: center;">{{i.item_type.type_description}}</td>
+          <td>{{i.qty}} {{i.masteritem.unit|upper}} {{i.masteritem.name}}</td>
+          <td style="text-align: center;">{{i.item_mode.mode_description}}</td>
+          <td style="text-align: center;">{{i.preprocure}}</td>
+          <td style="text-align: center;">{{i.start_date|date:'b Y'|upper}}</td>
+          <td style="text-align: center;">{{i.end_date|date:'b Y'|upper}}</td>
+          <td style="text-align: center;">{{i.expected_delivery|date:'b Y'|upper}}</td>
+          <td>{{i.source_of_funds.fund_description}}</td>
+          <td style="text-align: right;">{{i.totalamount|floatformat:2|intcomma}}</td>
+          <td style="text-align: center;">
+              <a href="{%url 'myppmpupdate' pk=i.id %}" class="btn btn-outline-success btn-sm m-1"> <i class="fas fa-pen"></i></a>
+              <a href="{%url 'myppmpdelete' pk=i.id %}" class="btn btn-outline-danger btn-sm m-1" > <i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {%endfor%}
+    </table>
+    </div>
+</div>
+<script src="{%static 'js/ppmpitem.js'%}">
+</script>
+{%endblock%}

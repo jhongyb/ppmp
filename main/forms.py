@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm 
 from django.forms import modelformset_factory,inlineformset_factory
-from .models import User,PPMPitem,Office
+from .models import User,PPMPitem,Office,Itemrequest
 
 
 class UserLoginForm(AuthenticationForm):
@@ -23,17 +23,10 @@ from crispy_forms.layout import Layout, Row, Column, Submit
 class ItemForm(forms.ModelForm):
     class Meta:
         model = PPMPitem
-        fields = ['ppmp',
-                                                        'masteritem',
-                                                        'project_type',
-                                                        'quantity',
-                                                        'recomended_mode',
-                                                        'pre_proc_conference',
+        fields = ['masteritem',
                                                         'start_date',
                                                         'end_date',
                                                         'expected_delivery',
-                                                        'source_of_funds',
-                                                        'estimated_budget',
                                                         'remarks']
         widgets={
             'start_date':forms.DateInput(attrs={'type':'date'}),
@@ -42,11 +35,6 @@ class ItemForm(forms.ModelForm):
             'remarks':forms.Textarea(attrs={'rows':1}),
            
             }
-        labels={
-            'ppmp':'','masteritem':'','project_type':'','quantity':'','recomended_mode':'',
-            'start_date':'','end_date':'','expected_delivery':'','source_of_funds':'','estimated_budget':'',
-            'remarks':'','pre_proc_conference':''
-        }
 
 
 class ItemFormSetHelper(FormHelper):
@@ -69,3 +57,32 @@ ItemFormSet = modelformset_factory(
     extra=2,
     can_delete=True
 )
+
+
+class ItemrequestForm(forms.ModelForm):
+    class Meta:
+        model=Itemrequest
+        fields='__all__'
+        exclude = ['requested_by', 'office', 'status', 'created_at']
+
+
+
+class ppmpupdateform(forms.ModelForm):
+    class Meta:
+        model=PPMPitem
+        fields='__all__'
+        exclude =['user']
+        widgets={
+                    'start_date':forms.DateInput(attrs={'type':'date'}),
+                    'end_date':forms.DateInput(attrs={'type':'date'}),
+                    'expected_delivery':forms.DateInput(attrs={'type':'date'}),
+                    'remarks':forms.Textarea(attrs={'rows':1}),
+                    }
+        labels={
+            'jan':'','feb':'','mar':'','apr':'',
+            'may':'','jun':'','jul':'','aug':'',
+            'sep':'','oct':'','nov':'','dec':'',
+            'ppmpyear':'YEAR','item_general_description':'GENERAL DESCRIPTION','item_type':'ITEM TYPE',
+            'item_mode':'ITEM MODE','preprocure':'PRE-PROCUREMENT','masteritem':'ITEM DESCRIPTION'
+        }
+        

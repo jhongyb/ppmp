@@ -4,3 +4,13 @@
 
 
 }
+body{background-color: #f4f6f9;font-size: 0.9rem;}
+.sidebar{min-height: 100vh; background-color: rgb(3, 88, 88);color: #fff;}
+.sidebar .nav-link{color: #cbd5e1;padding: 12px;font-weight: 500;}
+.sidebar .nav-link:hover,.sidebar .nav-link.active{background-color: #2563eb;color: #FFF;border-radius: 4px;}
+
+.form-control, .form-select{font-weight: 500;color:blue;}
+.bg-teal {
+  background-color:teal !important; /* Bootstrap's default teal hex code */
+}
+.label, label{margin-top: 10px;}
