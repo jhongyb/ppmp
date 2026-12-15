@@ -1,5 +1,5 @@
 
-
+{%load static%}
 {%load humanize%}
 <style>
     *{font-family: arial;font-size: 10;}
@@ -9,12 +9,24 @@
     .tblfoot tr, .tblfoot td, .tblfoot th{border: none;}
     #tblfoot{border: None; width: 50%;}
 </style>
+<table style="width: 100%; border-collapse: collapse; text-align: center; border: none;">
+  <tr style="border: none;">
+    <td style="width: 100px; vertical-align: middle; text-align: right; padding-right: 15px; border: none;">
+      <img src="{{logo_url}}" width="100" style="display: inline-block;">
+    </td>
+    <td style="vertical-align: middle; text-align: center; line-height: 1.3; border: none;">
+      Republic of the Philippines<br>
+      Province of Sultan Kudarat<br>
+      Municipality of Bagumbayan<br>
+      {{office}}
+    </td>
+    <td style="width: 100px; vertical-align: middle; text-align: left; padding-left: 15px; border: none;">
+      <img src="{{logo_bp}}"  width="100" style="display: inline-block;">
+    </td>
+  </tr>
+</table>
+
 <p style="text-align: center;" class="header">
-    Republic of the Philippines<br>
-    Province of Sultan Kudarat  <br>
-    Municipality of Bagumbayan  <br>
-   {{office}}
-    <br><br>
     <b class="header">PROJECT PROCUREMENT MANAGEMENT PLAN (PPMP) NO. ___</b> <br>
     <input type="checkbox" name="" id=""> INDICATIVE
     <input type="checkbox" name="" id="" value="true"> FINAL
@@ -61,7 +73,7 @@
             <td style="text-align: center;">{{i.item_type.type_description}}</td>
             <td>{{i.qty}} {{i.masteritem.unit|upper}} {{i.masteritem.name|upper}}</td>
             <td style="text-align: center;">{{i.item_mode.mode_description}}</td>
-            <td style="text-align: center;">{{i.preprocure}}</td>
+            <td style="text-align: center;">{%if i.preprocure%}{{i.preprocure}} {%else%} {{office}} {%endif%}</td>
             <td style="text-align: center;">{{i.start_date|date:'b Y'|upper}}</td>
             <td style="text-align: center;">{{i.end_date|date:'b Y'|upper}}</td>
             <td style="text-align: center;">{{i.expected_delivery|date:'b Y'|upper}}</td>

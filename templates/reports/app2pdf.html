@@ -1,0 +1,45 @@
+{%load humanize%}
+<style>
+    *{font-family: arial;font-size: small;}
+    table,td,tr,th{border: 1px solid;border-collapse: collapse;padding: 2px;}
+    table{width: 100%;}
+</style>
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for i in data%}
+        <tr>
+            <td>{%if i.masteritem__category__uacs != None %}{{i.masteritem__category__uacs}} {%else%} {%endif%}</td>
+            <td>{{i.masteritem__name}}</td>
+            <td></td>
+            <td>{{i.ppmpyear__office__code}}</td>
+            <td>{{i.item_mode__mode_description}}</td>
+            <td>January-December</td>
+            <td>as-needed</td>
+            <td>as-needed</td>
+            <td>{{i.source_of_funds__fund_description}}</td>
+            <td style="text-align: right;">{{i.totalamount|floatformat:2|intcomma}}</td>
+            <td style="text-align: right;">{{i.totalamount|floatformat:2|intcomma}}</td>
+            <td></td>
+            <td></td>
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>

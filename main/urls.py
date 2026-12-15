@@ -24,4 +24,5 @@ urlpatterns=[
     path('ppmp/reports_app_pdf',reports.app_report,name='app_report'),
     path('ppmp/reports_app_excel',reports.export_app_excel,name='export_app_excel'),
     path('ppmp/reports_app_ppmp_mode_pdf/<md>',reports.ppmp_mode_report,name='ppmp_mode_pdf'),
+    path('ppmp/reports_app2_pdf/',reports.app2PDF,name='app2PDF'),
 ]

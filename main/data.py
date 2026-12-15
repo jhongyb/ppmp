@@ -1,6 +1,7 @@
 from .models import Itemrequest
 from .models import *
-from django.db.models import Q,F, IntegerField, Value,Sum
+from django.db.models import Q,F, IntegerField, Value,Sum,ExpressionWrapper, DecimalField
+
 from django.db.models.functions import Coalesce
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
@@ -79,3 +80,37 @@ class Data:
 
         dta=data
         return dta
+
+    def app2_data(self):
+            if self.user.is_superuser:
+                total_qty = (
+                F("jan") + F("feb") + F("mar") +
+                F("apr") + F("may") + F("jun") +
+                F("jul") + F("aug") + F("sep") +
+                F("oct") + F("nov") + F("dec")
+        )
+                data=PPMPitem.objects.select_related("masteritem", 
+                                                     "masteritem__category",
+                                                     "ppmpyear", 
+                                                     "ppmpyear__office",
+                                                     "fund").values(
+                                                            "id",
+                                                            "masteritem__category__uacs",
+                                                            "masteritem__name",
+                                                            "ppmpyear__fiscal_year",
+                                                            "ppmpyear__office__code",
+                                                            "item_mode__mode_description",
+                                                            "source_of_funds__fund_description",
+                                                     ).annotate(
+                                                         totalamount=ExpressionWrapper(
+                                                         total_qty * F("masteritem__estimated_price"),
+                                                        output_field=DecimalField(max_digits=14, decimal_places=2),
+                )
+                                                     )
+                return data
+            else:
+                data='Itemrequest.objects.all().filter(office=self.ofice)'
+    
+            dta=data
+            return dta
+    

@@ -8,17 +8,20 @@ from django.db.models import Q,Sum
 from .data import Data
 from django.template.loader import render_to_string
 from .reports import long_landscape
+from  django.conf import settings
+from pathlib import Path
 
 
 
 @login_required(login_url='/')
 def home(request):
     office=request.user.office
-    total_items=MasterItem.objects.all()
+    master_items=MasterItem.objects.all()
+    total_items=Data(request).myppmp_data()
     request_items=Itemrequest.objects.all()
     pending=request_items.filter(status='PENDING')
     approved=request_items.filter(status='APPROVED')
-    context={"title":office,"total_items":len(total_items),"request_items":len(request_items),
+    context={"title":office,"master_items":len(master_items),"total_items":len(total_items),"request_items":len(request_items),
              'pending':len(pending),'approved':len(approved)}
     return render(request,'base.html',context)
 
@@ -130,17 +133,22 @@ def myppmp(request):
 
 @login_required(login_url='/')
 def myppmp_pdf(request):
-    data=Data(request).myppmp_data()[:100]
+    logo_url=Path(settings.BASE_DIR)/"static"/"img"/"LOGO.png"
+    logo_bp=Path(settings.BASE_DIR)/"static"/"img"/"BP.png"
+    data=Data(request).myppmp_data()
     ofz=Data(request).report_office()
     total=sum(i.totalamount for i in data)
-    context={'office':str(request.user.office).split('-')[1],'title':'MY PPMP','data':data,'total':total,'ofdata':ofz}
+    context={'office':str(request.user.office).split('-')[1],'title':'MY PPMP',
+             'data':data,'total':total,'ofdata':ofz,
+             'logo_url':logo_url.resolve().as_uri,
+             'logo_bp':logo_bp.resolve().as_uri}
     html= render_to_string('reports/ppmp_pdf.html',context)
     return long_landscape(html)
 
-
+ 
 @login_required(login_url='/')
 def app_pdf(request):
-    data=Data(request).myppmp_data()[:100]
+    data=Data(request).myppmp_data()
     ofz=Data(request).report_office()
     total=sum(i.totalamount for i in data)
     context={'data':data,'total':total,'office':str(request.user.office).split('-')[1],'ofdata':ofz}

@@ -67,15 +67,22 @@
     </details>
 
     <!-- Menu Item 2: Collapsible -->
-    <!-- <details class="list-group-item p-0 border-0">
+    <details class="list-group-item p-0 border-0">
       <summary class="p-3 bg-light fw-bold text-dark d-flex justify-content-between align-items-center" style="cursor: pointer;">
         <span><i class="bi bi-folder me-2"></i> OTHERS</span>
       </summary>
-      <div class="list-group list-group-flush ps-3 bg-white">
-        <a href="#" class="list-group-item list-group-item-action border-0 py-2 text-secondary">Sub-item 1</a>
-        <a href="#" class="list-group-item list-group-item-action border-0 py-2 text-secondary">Sub-item 2</a>
+   <div class="list-group list-group-flush ps-3 bg-white">
+        {%for i in ppmp%}
+        <div class="row">
+          <div class="col"><a class="btn btn m-2">{{i}}</a></div>
+          <div class="col">
+            <a href="#" class="btn btn-outline-success m-2 text-center"><i class="fas fa-file-excel"></i></a>
+            <a href="{%url 'app2PDF'%}" target="_blank" class="btn btn-outline-danger m-2 text-center"><i class="fas fa-file-pdf"></i></a>
+          </div>
+        </div>
+        {%endfor%}
       </div>
-    </details> -->
+    </details>
 
     <!-- Regular Menu Link (non-collapsible example) -->
     <!-- <a href="#" class="list-group-item list-group-item-action p-3 text-dark fw-bold text-decoration-none">
