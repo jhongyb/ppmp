@@ -6,7 +6,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-r)qs5#-#+bh8)19!*p!+ijsm8y_f@-3ekfb+i)%6lts#94%k$z'
 DEBUG = True
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['*','ppmp.ictbagumbayan.us']
 INSTALLED_APPS = [
     'django.contrib.humanize',
     'django.contrib.admin',
@@ -101,7 +101,10 @@ MESSAGE_TAGS={
 WKHTMLTOPDF_CMD =os.path.join(STATIC_URL,'wkhtmltopdf.exe')
 IMPORT_EXPORT_SKIP_ADMIN_LOG = True
 IMPORT_EXPORT_ENCODING = 'utf-8-sig'
-# CSRF_TRUSTED_ORIGINS=['https://tech4ed.ictbagumbayan.us']
+CSRF_TRUSTED_ORIGINS = [
+    "https://your-subdomain.yourdomain.com",
+]
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_AGE=600
 SESSION_SAVE_EVERY_REQUEST=True
 SESSION_EXPIRE_AT_BROWSER_CLOSE=True
